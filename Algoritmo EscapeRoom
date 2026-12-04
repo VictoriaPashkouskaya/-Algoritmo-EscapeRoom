@@ -1,5 +1,4 @@
 Algoritmo EscapeRoom
-
     Definir nombre, respuesta, password Como Cadena
     Definir puerta, intentos Como Entero
 
@@ -7,38 +6,42 @@ Algoritmo EscapeRoom
     Escribir "Introduce tu nombre:"
     Leer nombre
 
-    Escribir "Estas preparado para jugar? (S/N)"
+    Escribir "Hola ", nombre, "! Estas preparado para jugar? (S/N)"
     Leer respuesta
 
     Si respuesta = "s" Entonces
-
         intentos <- 0
 
         Repetir
-            Escribir "Introduce la contraseña. Tienes 3 intentos, no la lies:"
+            Escribir "Introduce la contraseña. Tienes poco intentos, no la lies:"
             Leer password
             intentos <- intentos + 1
+
+            Si password <> "SANTURTZI2026" Entonces
+                Escribir "Contraseña incorrecta. Te quedan ", 3 - intentos, " intentos."
+            SiNo
+                Escribir "¡Contraseña correcta, ", nombre, "! Puedes continuar."
+            FinSi
+
         Hasta Que password = "SANTURTZI2026" O intentos = 3
 
         Si password = "SANTURTZI2026" Entonces
-
             Repetir
                 Escribir "Elige una puerta: 1 o 2. Tu destino esta en tus manos:"
                 Leer puerta
             Hasta Que puerta = 1 O puerta = 2
 
             Si puerta = 1 Entonces
-                Escribir "Hay arañas. Has perdido. ¡Buen viaje!"
+                Escribir "Hay arañas. Has perdido. ¡Buen viaje, ", nombre, "!"
             SiNo
-                Escribir "Has encontrado el pasadizo secreto. ¡Eres una leyenda!"
+                Escribir "Has encontrado el pasadizo secreto. ¡Eres una leyenda, ", nombre, "!"
             FinSi
-
         SiNo
-            Escribir "Has agotado los intentos. La puerta se queda contigo."
+            Escribir "Has agotado los intentos. La puerta se queda contigo, ", nombre, "."
         FinSi
 
     SiNo
-        Escribir "Hasta luego. Las arañas te echaran de menos."
+        Escribir "Hasta luego, ", nombre, ". Las arañas te echaran de menos."
     FinSi
 
 FinAlgoritmo
